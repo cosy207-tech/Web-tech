@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TechShop: Khởi động (tự chuẩn bị môi trường)",
+      "type": "shell",
+      "command": "$ErrorActionPreference = 'Stop'; if (-not (Test-Path '.venv\\Scripts\\python.exe')) { if (Test-Path '.venv') { Remove-Item '.venv' -Recurse -Force }; py -3 -m venv .venv; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; if (-not (Test-Path '.env')) { Copy-Item '.env.demo' '.env' }; & '.venv\\Scripts\\python.exe' -m pip install -r requirements.txt; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; if (-not (Test-Path '.techshop_pc_seed_v3')) { & '.venv\\Scripts\\python.exe' manage.py init; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Set-Content -Path '.techshop_pc_seed_v3' -Value 'initialized' -Encoding ascii }; & '.venv\\Scripts\\python.exe' run.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

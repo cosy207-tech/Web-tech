@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d3a">
+<meta name="description" content="TechShop - Cửa hàng PC gaming và linh kiện máy tính. Tìm kiếm, đặt hàng và theo dõi đơn hàng trực tuyến.">
+<link rel="icon" type="image/svg+xml" href="/assets/techshop-icon.svg">
+<title>TechShop - PC & Linh kiện máy tính</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/chatbot.css?v=3">
+<style id="theme-blue-and-filter">
+/* Header xanh + bộ lọc (ghi đè, đảm bảo đúng dù styles.css là bản nào) */
+.topline{background:#06162d!important;color:#dceaff!important}
+.site-header{background:linear-gradient(105deg,#071a34,#102d54)!important;color:#fff!important;box-shadow:0 6px 22px rgba(7,26,52,.17)!important}
+.site-header .bar{background:transparent!important}
+.logo-name{color:#fff!important}
+.logo-name>span{color:#48b9ff!important}
+.logo-name small{color:#a9c5e7!important}
+.logo-mark{background:linear-gradient(145deg,#35b5ff,#1259db)!important;color:#fff!important}
+.site-header .btn.alt{background:#fff!important;color:#244363!important;border:1px solid #d7e2f0!important;box-shadow:none!important}
+.site-header .btn:not(.alt){background:linear-gradient(135deg,#197cf3,#1256d7)!important;color:#fff!important;border:0!important}
+.site-header #hello{color:#c7d8ee!important}
+.cart-count{background:#fff!important;color:#0a2b58!important}
+.main-nav{background:rgba(2,13,30,.28)!important;border-top:1px solid rgba(255,255,255,.1)!important}
+.nav-item{color:#dce9fa!important;background:transparent!important;border-bottom:3px solid transparent!important}
+.nav-item:hover,.nav-item.active{color:#fff!important;background:rgba(255,255,255,.08)!important;border-bottom-color:#35a7ff!important}
+.nav-note{color:#a9c5e7!important}
+.catalog-wrap{display:block;width:100%;min-width:0}
+.catalog-wrap .catalog-main{width:100%;min-width:0}
+.fbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.fbtn{flex:none;min-height:42px;padding:0 16px;border:1px solid #1264e8;border-radius:10px;background:#fff;color:#1b3a60;font-weight:700}
+.fbtn i{font-style:normal;margin-left:4px;padding:1px 7px;border-radius:99px;background:#1264e8;color:#fff;font-size:.72rem}
+.brand-chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.brand-chips .chip{flex:none;min-height:42px;padding:0 18px;border-radius:10px;font-weight:700;white-space:nowrap}
+.active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.active-filters .chip{background:#eef2f7;border-color:#eef2f7;color:#1b3a60}
+.brand-about{margin:6px 0 14px;padding:12px 16px;border-radius:10px;background:#fff;border:1px solid #e0e8f3;color:#354c69;font-size:.9rem}
+.modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(7,26,52,.55);padding:12px}
+.modal[hidden]{display:none!important}
+.modal-box{width:min(820px,100%);max-height:90vh;display:flex;flex-direction:column;border-radius:16px;background:#fff;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e5ebf3}
+.modal-head b{flex:1;text-align:center;font-size:1.1rem;color:#152238}
+.modal-body{flex:1;overflow:auto;padding:6px 20px 16px}
+.modal-body h4{margin:16px 0 8px;color:#152238}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{padding:9px 16px;border:1px solid #dce5f1;border-radius:10px;background:#fff;color:#1b2f4b}
+.fchip[aria-pressed="true"]{border-color:#1264e8;background:#eaf3ff;color:#0a55c8;font-weight:700}
+.modal-foot{display:flex;justify-content:center;gap:12px;padding:12px;border-top:1px solid #e5ebf3}
+.modal-foot .btn{min-width:180px}
+/* Danh mục sản phẩm: nhỏ gọn, 1 hàng */
+.category-tiles{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:8px!important}
+.category-tiles button{min-height:0!important;padding:8px 6px!important;align-items:center!important;text-align:center!important;border-radius:10px!important}
+.category-tiles img{height:46px!important;margin-bottom:5px!important}
+.category-tiles b{font-size:.76rem!important;line-height:1.25}
+.category-tiles small{font-size:.62rem!important;line-height:1.25}
+@media(max-width:1050px){.category-tiles{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:104px;overflow-x:auto;padding-bottom:6px}}
+</style>
+
+
+<style id="registration-otp-style">
+.reg-otp-panel{margin-top:18px;padding:22px;border:1px solid #d9e6f7;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#fff);text-align:center}
+.reg-otp-icon{width:58px;height:58px;margin:0 auto 10px;display:grid;place-items:center;border-radius:18px;background:#e8f2ff;color:#1769d2;font-size:28px}
+.reg-otp-title{margin:4px 0 8px;color:#12345b;font-size:1.35rem}
+.reg-otp-desc{margin:0;color:#52657e}
+.reg-otp-email{margin:5px 0 10px;color:#125dcc;font-weight:800;overflow-wrap:anywhere}
+.reg-otp-expiry{margin:0 0 18px;color:#64748b;font-size:.88rem}
+.reg-otp-panel label{text-align:left;display:block}
+.reg-otp-input{width:100%;box-sizing:border-box;text-align:center;letter-spacing:.45em;font-size:1.5rem;font-weight:800;padding:14px;border:1px solid #b9cdea;border-radius:12px;background:#fff;color:#12345b}
+.reg-otp-input:focus{outline:3px solid rgba(25,124,243,.15);border-color:#197cf3}
+.reg-otp-help{margin:7px 0 14px;color:#64748b;font-size:.82rem;text-align:left}
+.reg-otp-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reg-otp-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.reg-otp-panel{padding:16px}.reg-otp-actions{justify-content:center}}
+</style>
+
+</head>
+<body>
+<div class="topline">
+  <div class="topline-inner">
+    <span>✓ Sản phẩm chính hãng · Bảo hành rõ ràng</span>
+    <span>☎ Tư vấn cấu hình PC: 1900 6789</span>
+    <span>🚚 Giao hàng & lắp đặt toàn quốc</span>
+  </div>
+</div>
+<header class="site-header"><div class="bar">
+  <a class="logo" href="#" aria-label="TechShop trang chủ" id="brandHome"><span class="logo-mark" aria-hidden="true">TS</span><span class="logo-name">Tech<span>Shop</span><small>PC GAMING · WORKSTATION · LINH KIỆN</small></span></a>
+  <div class="search-wrap"><span aria-hidden="true">⌕</span><input class="hsearch" type="search" id="q" placeholder="Tìm PC Gaming, CPU, VGA, RAM, màn hình..." aria-label="Tìm sản phẩm" hidden></div>
+  <button class="btn alt guest-action" id="guestLoginBtn">Đăng nhập</button>
+  <button class="btn guest-action" id="guestRegBtn">Đăng ký</button>
+  <span id="hello" class="spec" hidden></span>
+  <button class="btn alt" id="adminToggle" hidden>Quản trị</button>
+  <button class="btn alt" id="acctBtn" hidden>Tài khoản</button>
+  <button class="btn cart-head" id="cartBtn" hidden>Giỏ hàng <span class="cart-count" id="count">0</span></button>
+
+  <button class="btn alt" id="logout" hidden style="display:none !important">Đăng xuất</button>
+  <button class="btn alt" id="ordBtn" hidden style="display:none !important">Đơn hàng</button>
+</div>
+<nav class="main-nav" aria-label="Danh mục chính">
+  <div class="nav-inner">
+    <button class="nav-item active" data-nav-cat="Tất cả">⌂ <span>Trang chủ</span></button>
+    <button class="nav-item" data-nav-cat="PC">🖥 <span>PC lắp sẵn</span></button>
+    <button class="nav-item" data-nav-cat="CPU">CPU</button>
+    <button class="nav-item" data-nav-cat="Card đồ họa">VGA</button>
+    <button class="nav-item" data-nav-cat="Mainboard">Mainboard</button>
+    <button class="nav-item" data-nav-cat="RAM">RAM</button>
+    <button class="nav-item" data-nav-cat="Màn hình">Màn hình</button>
+    <button class="nav-item" id="builderNav">⚙ Build PC</button>
+    <span class="nav-spacer"></span>
+    <span class="nav-note">Tư vấn chọn cấu hình miễn phí</span>
+  </div>
+</nav></header>
+
+<main>
+<div class="err" id="netErr" role="alert" hidden></div>
+<!-- ĐĂNG NHẬP -->
+<section id="vLogin" class="box" hidden>
+  <h2>Đăng nhập</h2>
+  <div class="err" id="loginErr" role="alert" hidden></div>
+  <p class="okmsg" id="loginOk" role="status" hidden></p>
+  <label for="lu">Tên đăng nhập</label><input type="text" id="lu" autocomplete="username">
+  <label for="lp">Mật khẩu</label><input type="password" id="lp" autocomplete="current-password">
+  <button type="button" class="link" data-eye="lp" style="margin-top:6px">👁 Hiện mật khẩu</button>
+  <p><button class="btn" id="doLogin" style="width:100%">Đăng nhập</button></p>
+  <p class="spec"><button class="link" id="toForgot">Quên mật khẩu?</button></p>
+  <p class="spec">Chưa có tài khoản? <button class="link" id="toReg">Đăng ký ngay</button></p>
+</section>
+
+<!-- ĐĂNG KÝ -->
+<section id="vReg" class="box" hidden>
+  <button class="btn alt back" id="bReg">← Quay lại đăng nhập</button>
+  <h2>Đăng ký khách hàng</h2>
+  <div class="err" id="regErr" role="alert" hidden></div>
+  <div id="regFields">
+    <label for="ru">Tên đăng nhập</label><input type="text" id="ru" autocomplete="username">
+    <label for="rphone">Số điện thoại</label><input type="tel" id="rphone" autocomplete="tel">
+    <label for="remail">Gmail</label><input type="email" id="remail" autocomplete="email">
+    <label for="rp">Mật khẩu</label><input type="password" id="rp" autocomplete="new-password">
+    <label for="rp2">Nhập lại mật khẩu</label><input type="password" id="rp2" autocomplete="new-password">
+    <button type="button" class="link" data-eye="rp,rp2" style="margin-top:6px">👁 Hiện mật khẩu</button>
+    <p><button class="btn" id="doReg" style="width:100%">Đăng ký</button></p>
+  </div>
+  <div id="regOtp" class="reg-otp-panel" hidden>
+    <div class="reg-otp-icon" aria-hidden="true">✉</div>
+    <h3 class="reg-otp-title">Xác thực Gmail</h3>
+    <p class="spec reg-otp-desc">Mã xác thực 6 chữ số đã được gửi đến</p>
+    <p class="reg-otp-email" id="regOtpEmail"></p>
+    <p class="reg-otp-expiry">Mã có hiệu lực trong 5 phút. Vui lòng kiểm tra cả hộp thư Spam.</p>
+    <label for="regCode">Nhập mã OTP</label>
+    <input id="regCode" class="reg-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="regOtpHelp">
+    <p id="regOtpHelp" class="reg-otp-help">Nhập đủ 6 chữ số trong email của bạn.</p>
+    <p><button class="btn" id="verifyReg" style="width:100%" disabled>Xác thực và tạo tài khoản</button></p>
+    <div class="reg-otp-actions">
+      <button type="button" class="link" id="resendReg" disabled>Gửi lại mã OTP</button>
+      <button type="button" class="link" id="editReg">← Sửa thông tin đăng ký</button>
+    </div>
+  </div>
+  <p class="spec">Đã có tài khoản? <button class="link" id="toLogin">Đăng nhập</button></p>
+</section>
+
+<!-- QUÊN MẬT KHẨU -->
+<section id="vForgot" class="box" hidden>
+  <button class="btn alt back" id="bForgot">← Quay lại đăng nhập</button>
+  <h2>Quên mật khẩu</h2>
+  <div id="fp1">
+    <p class="spec">Chọn nơi nhận mã OTP, rồi nhập số điện thoại hoặc Gmail đã dùng để đăng ký tài khoản.</p>
+    <div class="err" id="fpErr1" role="alert" hidden></div>
+    <label>Nhận mã OTP qua</label>
+    <div class="tools"><button type="button" class="chip" id="chPhone" aria-pressed="true">📱 Số điện thoại</button><button type="button" class="chip" id="chMail" aria-pressed="false">✉️ Gmail</button></div>
+    <label for="fpContact" id="fpContactLb">Số điện thoại đã đăng ký</label><input type="text" id="fpContact" autocomplete="off">
+    <p><button class="btn" id="fpSend" style="width:100%">Gửi mã OTP</button></p>
+  </div>
+  <div id="fp2" hidden>
+    <p class="okmsg" id="fpSent"></p>
+    <div class="eta" id="fpDemo"></div>
+    <div class="err" id="fpErr2" role="alert" hidden></div>
+    <label for="fpOtp">Nhập mã OTP (6 số)</label><input type="text" id="fpOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <p><button class="btn" id="fpVerify" style="width:100%">Xác nhận</button></p>
+    <p class="spec"><button class="link" id="fpResend">Gửi lại mã</button> <span id="fpCd"></span></p>
+  </div>
+  <div id="fp3" hidden>
+    <div class="err" id="fpErr3" role="alert" hidden></div>
+    <label for="fpNew">Mật khẩu mới (tối thiểu 6 ký tự)</label><input type="password" id="fpNew" autocomplete="new-password">
+    <label for="fpNew2">Nhập lại mật khẩu mới</label><input type="password" id="fpNew2" autocomplete="new-password">
+    <button type="button" class="link" data-eye="fpNew,fpNew2" style="margin-top:6px">👁 Hiện mật khẩu</button>
+    <p><button class="btn" id="fpSave" style="width:100%">Đặt lại mật khẩu</button></p>
+  </div>
+</section>
+
+<!-- TRANG CHỦ PC & LINH KIỆN -->
+<section id="vShop" hidden>
+  <div class="hero-shell home-only" id="banner">
+    <div class="slide on" style="--g:linear-gradient(110deg,#06152c,#0f4380)">
+      <div class="hero-copy"><span class="eyebrow">TECHSHOP PC SERIES</span><h2>Build PC theo cách của bạn</h2><p>Chọn linh kiện phù hợp · Kiểm tra tương thích · Lắp ráp và kiểm tra trước khi giao</p><button class="hero-cta" id="heroBuild">Bắt đầu Build PC <span>→</span></button></div>
+      <img src="/assets/hero-gaming-pc.webp" alt="Máy tính gaming RGB" class="hero-product" fetchpriority="high">
+    </div>
+    <div class="slide" style="--g:linear-gradient(110deg,#08192e,#174b70)">
+      <div class="hero-copy"><span class="eyebrow">GAMING READY</span><h2>PC Gaming cho mọi cấp độ</h2><p>Từ Full HD đến 2K · Cấu hình cân bằng theo ngân sách</p><button class="hero-cta" data-hero-cat="PC">Khám phá PC Gaming <span>→</span></button></div>
+      <img src="/assets/products/pc-tower.webp" alt="PC Gaming" class="hero-product">
+    </div>
+    <div class="slide" style="--g:linear-gradient(110deg,#0a1730,#29345d)">
+      <div class="hero-copy"><span class="eyebrow">UPGRADE YOUR SETUP</span><h2>Nâng cấp góc máy, tăng hiệu suất</h2><p>CPU · VGA · RAM · SSD · Màn hình và Gaming Gear</p><button class="hero-cta" data-hero-cat="Card đồ họa">Xem linh kiện <span>→</span></button></div>
+      <img src="/assets/products/gpu.webp" alt="Card đồ họa" class="hero-product">
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+  <div class="trust-strip home-only">
+    <div><span class="trust-icon">✓</span><span><b>Hàng chính hãng</b><small>Nguồn gốc rõ ràng</small></span></div>
+    <div><span class="trust-icon">⚙</span><span><b>Lắp ráp & test PC</b><small>Kiểm tra trước khi giao</small></span></div>
+    <div><span class="trust-icon">🛡</span><span><b>Bảo hành minh bạch</b><small>Hỗ trợ sau bán hàng</small></span></div>
+    <div><span class="trust-icon">🚚</span><span><b>Giao hàng toàn quốc</b><small>Đóng gói linh kiện an toàn</small></span></div>
+  </div>
+  <section class="category-section home-only">
+    <div class="section-heading"><div><span class="eyebrow blue">MUA SẮM THEO NHU CẦU</span><h2>Danh mục sản phẩm</h2></div><span class="section-sub">Tìm đúng linh kiện cho bộ máy của bạn</span></div>
+    <div class="category-tiles" id="categoryTiles">
+      <button data-tile-cat="PC"><img src="/assets/products/pc-tower.webp" alt="PC Gaming"><b>PC lắp sẵn</b><small>Gaming · Văn phòng · Đồ họa</small></button>
+      <button data-tile-cat="CPU"><img src="/assets/products/cpu.webp" alt="CPU"><b>CPU - Bộ vi xử lý</b><small>Intel · AMD</small></button>
+      <button data-tile-cat="Card đồ họa"><img src="/assets/products/gpu.webp" alt="Card đồ họa"><b>Card đồ họa</b><small>GeForce · Radeon</small></button>
+      <button data-tile-cat="Mainboard"><img src="/assets/products/mainboard.webp" alt="Mainboard"><b>Mainboard</b><small>Intel · AMD</small></button>
+      <button data-tile-cat="RAM"><img src="/assets/products/ram.webp" alt="RAM"><b>RAM máy tính</b><small>DDR4 · DDR5</small></button>
+      <button data-tile-cat="Ổ cứng"><img src="/assets/products/ssd.webp" alt="SSD"><b>SSD & HDD</b><small>NVMe · SATA</small></button>
+      <button data-tile-cat="Màn hình"><img src="/assets/products/monitor.webp" alt="Màn hình"><b>Màn hình</b><small>Gaming · Đồ họa · Văn phòng</small></button>
+      <button data-tile-cat="Nguồn - Case - Tản"><img src="/assets/products/power-supply.webp" alt="Nguồn và case"><b>Nguồn · Case · Tản</b><small>Hoàn thiện cấu hình</small></button>
+      <button data-tile-cat="Gaming Gear"><img src="/assets/products/gaming-gear.webp" alt="Gaming gear"><b>Gaming Gear</b><small>Phím · Chuột · Tai nghe</small></button>
+    </div>
+  </section>
+  <section class="builder-promo home-only">
+    <div><span class="eyebrow">PC BUILDER</span><h2>Chưa biết chọn linh kiện nào?</h2><p>Chọn CPU, mainboard, RAM, card đồ họa và nguồn. TechShop kiểm tra những điểm tương thích cơ bản cho bạn.</p><button class="btn" id="promoBuild">Tự Build cấu hình <span>→</span></button></div>
+    <div class="builder-promo-art"><img src="/assets/products/mainboard.webp" alt="Mainboard"><img src="/assets/products/gpu.webp" alt="Card đồ họa"></div>
+  </section>
+  <p class="sub admin-hint" id="adminHint" hidden>Chế độ quản trị: cập nhật giá, tồn kho, hình ảnh và sản phẩm.</p>
+  <div class="panel admin-add" id="addBox" hidden><strong>Thêm sản phẩm mới</strong>
+    <div class="tools" style="margin-top:8px"><input class="search" type="text" id="an" placeholder="Tên sản phẩm"><input class="search" type="number" id="ap" placeholder="Giá bán (₫)">
+    <select id="ac"><option>PC</option><option>CPU</option><option>Card đồ họa</option><option>Mainboard</option><option>RAM</option><option>Ổ cứng</option><option>Màn hình</option><option>Nguồn - Case - Tản</option><option>Gaming Gear</option></select>
+    <input type="file" id="ai" accept="image/*"><button class="btn" id="aok">Thêm sản phẩm</button></div></div>
+  <section class="catalog-section">
+    <div class="section-heading catalog-heading"><div><span class="eyebrow blue">CHỌN LINH KIỆN CHUẨN</span><h2 id="resultsHeading">Sản phẩm nổi bật</h2><p class="section-sub" id="resultsMeta">Sản phẩm PC và linh kiện được chọn lọc</p></div><div class="catalog-count" id="catalogCount"></div></div>
+    <div id="filterBar" hidden>
+      <div class="fbar">
+        <button class="fbtn" id="openFilter">⚲ Lọc <i id="fCnt" hidden></i></button>
+        <div class="brand-chips" id="brandChips"></div>
+      </div>
+      <div class="active-filters" id="activeFilters" hidden></div>
+      <div class="brand-about" id="brandAbout" hidden></div>
+    </div>
+    <div class="catalog-wrap">
+      <div class="catalog-main">
+        <div class="catalog-toolbar"><div class="tools" id="cats"></div><select id="sort" aria-label="Sắp xếp"><option value="">Sắp xếp: Nổi bật</option><option value="sold">Bán chạy</option><option value="disc">% giảm giá</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- TRÌNH TẠO CẤU HÌNH PC -->
+<section id="vBuilder" hidden>
+  <button class="btn alt back" id="backBuilder">← Quay lại cửa hàng</button>
+  <div class="builder-header"><span class="eyebrow blue">TECHSHOP PC BUILDER</span><h1>Tự xây dựng cấu hình PC</h1><p class="section-sub">Chọn từng linh kiện. Hệ thống kiểm tra tương thích socket, RAM, kích thước mainboard và công suất nguồn ở mức cơ bản.</p></div>
+  <div class="builder-layout">
+    <div class="builder-parts panel">
+      <div class="builder-part" data-role="cpu"><div><b>01 · CPU</b><small>Bộ vi xử lý</small></div><select id="buildCpu"><option value="">Chọn CPU</option></select></div>
+      <div class="builder-part" data-role="motherboard"><div><b>02 · Mainboard</b><small>Bo mạch chủ</small></div><select id="buildBoard"><option value="">Chọn Mainboard</option></select></div>
+      <div class="builder-part" data-role="ram"><div><b>03 · RAM</b><small>Bộ nhớ trong</small></div><select id="buildRam"><option value="">Chọn RAM</option></select></div>
+      <div class="builder-part" data-role="gpu"><div><b>04 · VGA</b><small>Card đồ họa (không bắt buộc)</small></div><select id="buildGpu"><option value="">Không chọn VGA rời</option></select></div>
+      <div class="builder-part" data-role="storage"><div><b>05 · SSD / HDD</b><small>Lưu trữ</small></div><select id="buildStorage"><option value="">Chọn ổ cứng</option></select></div>
+      <div class="builder-part" data-role="psu"><div><b>06 · PSU</b><small>Bộ nguồn</small></div><select id="buildPsu"><option value="">Chọn nguồn</option></select></div>
+      <div class="builder-part" data-role="case"><div><b>07 · Case</b><small>Vỏ máy</small></div><select id="buildCase"><option value="">Chọn vỏ case</option></select></div>
+      <div class="builder-part" data-role="cooler"><div><b>08 · Tản nhiệt</b><small>Tản nhiệt CPU (không bắt buộc)</small></div><select id="buildCooler"><option value="">Không chọn tản rời</option></select></div>
+      <div class="builder-actions"><button class="btn" id="checkBuild">Kiểm tra tương thích</button><button class="btn alt" id="clearBuild">Xóa cấu hình</button></div>
+    </div>
+    <aside class="builder-summary panel"><span class="eyebrow blue">CẤU HÌNH CỦA BẠN</span><h2>Tổng quan linh kiện</h2><div id="buildSummary" class="build-summary-list"><p class="spec">Chọn linh kiện ở bên trái để xem cấu hình.</p></div><div class="build-total"><span>Tổng tạm tính</span><strong id="buildTotal">0 ₫</strong></div><div id="buildStatus" class="build-status">Chưa kiểm tra tương thích.</div><label for="buildName">Tên cấu hình muốn lưu</label><input id="buildName" type="text" value="Cấu hình PC của tôi" maxlength="100"><div class="builder-actions vertical"><button class="btn" id="buildAddCart">Thêm cả bộ vào giỏ</button><button class="btn alt" id="buildSave">Lưu cấu hình</button></div><p class="spec small-note">Giá và tồn kho là dữ liệu mẫu trong môi trường đồ án. Vui lòng xác minh linh kiện thực tế trước khi mua.</p></aside>
+  </div>
+  <section class="saved-builds panel"><div class="section-heading"><div><h2>Cấu hình đã lưu</h2><p class="section-sub">Các cấu hình bạn đã lưu trong tài khoản</p></div><button class="btn alt" id="loadBuilds">Tải cấu hình đã lưu</button></div><div id="savedBuildList" class="saved-build-list"><p class="spec">Chưa tải danh sách cấu hình.</p></div></section>
+</section>
+
+<!-- CHI TIẾT -->
+<section id="vDetail" hidden>
+  <button class="btn alt back" id="bDet">← Quay lại danh sách</button>
+
+  <div class="hero">
+    <span id="heroTxt" style="font-size:1.05rem"></span><br>
+    <span>Miễn phí giao hàng đơn từ 5.000.000 ₫ · Đổi trả 30 ngày · Bảo hành chính hãng</span>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <div class="pic" id="dPic" style="height:300px"></div>
+    </div>
+    <div class="panel" id="dInfo"></div>
+  </div>
+
+  <!-- SẢN PHẨM LIÊN QUAN -->
+  <section class="related-section" id="relatedSection">
+    <div class="section-heading">
+      <div>
+        <h2>Sản phẩm liên quan</h2>
+        <p class="section-sub">Có thể bạn cũng quan tâm</p>
+      </div>
+    </div>
+    <div class="related-grid" id="relatedProducts"></div>
+  </section>
+
+  <!-- ĐÁNH GIÁ -->
+  <div class="panel" style="margin-top:16px" id="dRev"></div>
+</section>
+
+<!-- GIỎ HÀNG -->
+<section id="vCart" hidden>
+  <button class="btn alt back" id="bCart">← Quay lại trang chủ</button>
+  <h1>Giỏ hàng</h1>
+  <div class="panel"><div id="items"></div>
+  <p class="err" id="selErr" role="alert" hidden>Hãy tích chọn ít nhất một sản phẩm để thanh toán.</p>
+  <div class="line t"><span>Tạm tính (<span id="selCnt">0</span> sản phẩm đã chọn)</span><span id="cartSum">0 ₫</span></div>
+  <p><button class="btn alt" id="back1">Tiếp tục mua sắm</button> <button class="btn" id="toPay">Thanh toán</button></p></div>
+</section>
+
+<!-- THANH TOÁN -->
+<section id="vPay" hidden>
+  <button class="btn alt back" id="bPay">← Quay lại giỏ hàng</button>
+  <h1>Thanh toán</h1>
+  <div class="two">
+    <div class="panel">
+      <h3 style="margin-top:0">Thông tin nhận hàng</h3>
+      <div class="err" id="payErr" role="alert" hidden></div>
+      <label for="cn">Họ tên khách hàng</label><input type="text" id="cn" autocomplete="name">
+      <label for="cp">Số điện thoại</label><input type="tel" id="cp" autocomplete="tel">
+      <label for="ca">Địa chỉ giao hàng</label><input type="text" id="ca" autocomplete="street-address">
+      <label for="cc">Mã giảm giá</label>
+      <div class="code"><input type="text" id="cc" placeholder="Ví dụ: GIAM10"><button class="btn alt" id="applyCode">Áp dụng</button></div>
+      <div class="codelist" id="codeList" hidden></div>
+      <div id="codeMsg" role="status"></div>
+      <label>Phương thức thanh toán</label>
+      <label style="font-weight:400"><input type="radio" name="pm" value="cod" checked> Thanh toán khi nhận hàng (COD)</label>
+      <label style="font-weight:400" id="pmBank" hidden><input type="radio" name="pm" value="bank"> Chuyển khoản ngân hàng</label>
+      <label style="font-weight:400" id="pmCard" hidden><input type="radio" name="pm" value="card"> Thẻ ATM / Visa qua cổng VNPAY</label>
+      <div class="panel bank" id="bankBox" hidden>
+        <strong>Thông tin chuyển khoản</strong>
+        <div class="line"><span>Ngân hàng</span><b id="bkName"></b></div>
+        <div class="line"><span>Số tài khoản</span><b id="bkNum"></b></div>
+        <div class="line"><span>Chủ tài khoản</span><b id="bkHolder"></b></div>
+        <div class="line"><span>Số tiền</span><b id="bkAmt"></b></div>
+        <div class="line"><span>Nội dung chuyển khoản</span><b id="bkRef"></b></div>
+        <p class="spec" id="bkDemo" hidden>Đây là tài khoản thử nghiệm, không phải tài khoản thật. Vui lòng không chuyển tiền thật.</p>
+        <label style="font-weight:400"><input type="checkbox" id="bkOk"> Tôi đã chuyển khoản theo thông tin trên</label>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Đơn hàng</h3>
+      <div id="payItems"></div>
+      <div class="line"><span>Tạm tính</span><span id="pSub"></span></div>
+      <div class="line"><span>Giảm giá</span><span id="pDis"></span></div>
+      <div class="line"><span>Phí vận chuyển</span><span id="pShip"></span></div>
+      <div class="line t"><span>Thành tiền</span><span id="pTot"></span></div>
+      <p><button class="btn" id="buy" style="width:100%">Xác nhận mua hàng</button></p>
+      <p><button class="link" id="back2">Quay lại giỏ hàng</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ĐƠN HÀNG -->
+<section id="vOrders" hidden>
+  <button class="btn alt back" id="bOrd">← Quay lại tài khoản</button>
+  <h1 id="ordTitle">Đơn hàng của tôi</h1>
+  <div id="ordList"></div>
+  <button class="btn alt" id="ordMore" hidden style="width:100%">Xem thêm đơn hàng</button>
+</section>
+
+<!-- TÀI KHOẢN KHÁCH HÀNG -->
+<section id="vAcct" hidden>
+  <button class="btn alt back" id="bAcct">← Quay lại trang chủ</button>
+  <div class="panel" id="acCard" role="button" tabindex="0" style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><div class="avatar" id="avatar"></div><div><h2 style="margin:0" id="acName"></h2><p class="spec" style="margin:0" id="acSub"></p></div><span class="spec" style="margin-left:auto;text-align:right">Sửa thông tin, đổi mật khẩu, đổi tài khoản ›</span></div>
+  <div class="panel"><div class="line"><strong>Đơn hàng của tôi</strong><button class="link" id="allOrd">Xem tất cả ›</button></div><div class="ticons" id="ticons"></div></div>
+  <div id="acList" style="margin-top:14px"></div>
+  <div class="panel" style="margin-top:16px"><button class="btn alt" id="acLogout" style="width:100%">Đăng xuất</button></div>
+</section>
+
+<!-- THÔNG TIN TÀI KHOẢN -->
+<section id="vProf" hidden>
+  <button class="btn alt back" id="bProf">← Quay lại tài khoản</button>
+  <h1>Thông tin tài khoản</h1>
+  <div class="two">
+    <div class="panel"><h3 style="margin-top:0">Thông tin cá nhân</h3>
+      <div class="err" id="pfErr" role="alert" hidden></div><p class="okmsg" id="pfMsg" role="status" hidden></p>
+      <label for="pfUser">Tên đăng nhập</label><input type="text" id="pfUser" disabled>
+      <label for="pfName">Họ và tên</label><input type="text" id="pfName" autocomplete="name">
+      <label for="pfPhone">Số điện thoại</label><input type="tel" id="pfPhone" autocomplete="tel">
+      <label for="pfEmail">Email</label><input type="text" id="pfEmail" autocomplete="email">
+      <label for="pfAddr">Địa chỉ giao hàng mặc định</label><input type="text" id="pfAddr" autocomplete="street-address">
+      <p><button class="btn" id="pfSave">Lưu thông tin</button></p></div>
+    <div>
+      <div class="panel"><h3 style="margin-top:0">Mật khẩu</h3>
+        <p class="okmsg" id="pwMsg" role="status" hidden></p>
+        <button class="btn alt" id="pwOpen">🔒 Đổi mật khẩu</button>
+        <div id="pwForm" hidden>
+          <div class="err" id="pwErr" role="alert" hidden></div>
+          <label for="pwOld">Mật khẩu hiện tại</label><input type="password" id="pwOld" autocomplete="current-password">
+          <label for="pwNew">Mật khẩu mới (tối thiểu 6 ký tự)</label><input type="password" id="pwNew" autocomplete="new-password">
+          <label for="pwNew2">Nhập lại mật khẩu mới</label><input type="password" id="pwNew2" autocomplete="new-password">
+          <div class="tools" style="margin-top:12px"><button class="btn" id="pwSave">Lưu mật khẩu mới</button><button class="btn alt" id="pwCancel">Hủy</button></div>
+        </div></div>
+      <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Đổi tài khoản</h3>
+        <p class="spec">Đăng xuất khỏi tài khoản này để đăng nhập hoặc tạo một tài khoản khác.</p>
+        <div class="tools"><button class="btn" id="swAcc">Đăng nhập tài khoản khác</button><button class="btn alt" id="swReg">Đăng ký tài khoản mới</button><button class="btn alt" id="pfLogout">Đăng xuất</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHI TIẾT ĐƠN HÀNG -->
+<section id="vOdt" hidden>
+  <button class="btn alt back" id="bOdt">← Quay lại danh sách đơn hàng</button>
+  <div id="odtBody"></div>
+</section>
+
+<!-- THÀNH CÔNG -->
+<section id="vDone" class="box" hidden>
+  <h2>Đặt hàng thành công</h2>
+  <p id="doneTxt"></p>
+  <button class="btn" id="seeLast" style="width:100%;margin-bottom:8px">Xem chi tiết đơn vừa đặt</button>
+  <button class="btn alt" id="track" style="width:100%;margin-bottom:8px">Theo dõi đơn hàng</button>
+  <button class="btn alt" id="home" style="width:100%">Về trang chủ</button>
+</section>
+</main>
+<footer><div class="fcols">
+  <div><strong>Tổng đài hỗ trợ</strong><p id="hotSales"></p><p id="hotWarranty"></p></div>
+  <div><strong>Chính sách</strong><p>Đổi trả trong 30 ngày</p><p>Bảo hành chính hãng 12 tháng</p><p>Miễn phí giao hàng từ 5.000.000 ₫</p></div>
+  <div><strong>Thanh toán</strong><p id="footPay"></p></div></div>
+  <span id="footNote"></span></footer>
+
+<div class="modal" id="filterModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><b>Tất cả bộ lọc</b><button class="btn alt" id="fClose">✕ Đóng</button></div>
+    <div class="modal-body" id="fBody"></div>
+    <div class="modal-foot"><button class="btn alt" id="fClear" style="color:#d92e42;border-color:#d92e42">Bỏ chọn</button><button class="btn" id="fApply">Xem kết quả</button></div>
+  </div>
+</div>
+
+<script src="/app.js?v=9"></script>
+<script src="/chatbot.js?v=5" defer></script>
+<button id="ts-ai-launch" type="button" aria-controls="ts-ai-panel" aria-expanded="false">✦ Tư vấn AI</button>
+<section id="ts-ai-panel" role="dialog" aria-label="Chatbot tư vấn sản phẩm TechShop">
+  <header id="ts-ai-head"><div><strong>TechShop AI</strong><small>Tư vấn theo nhu cầu của bạn</small></div><button id="ts-ai-close" type="button" aria-label="Đóng chatbot">✕</button></header>
+  <div id="ts-ai-messages" aria-live="polite"></div>
+  <form id="ts-ai-form"><input id="ts-ai-input" type="text" maxlength="1000" placeholder="Ví dụ: Tôi cần PC học thiết kế, 25 triệu…" autocomplete="off" aria-label="Nhập nhu cầu tư vấn"><button id="ts-ai-send" type="submit">Gửi</button></form>
+</section>
+</body>
+</html>

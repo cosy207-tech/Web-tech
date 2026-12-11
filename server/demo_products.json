@@ -1,0 +1,15 @@
+[
+  {"id": 201, "category": "CPU", "name": "CPU AMD Ryzen 5 7500F", "price": 3690000, "stock": 18, "spec": "6 nhân · 12 luồng · AM5 · 65W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 202, "category": "CPU", "name": "CPU AMD Ryzen 7 7700", "price": 6890000, "stock": 12, "spec": "8 nhân · 16 luồng · AM5 · 65W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 203, "category": "Card đồ họa", "name": "Card đồ họa AMD Radeon RX 7600 8GB", "price": 6190000, "stock": 16, "spec": "8GB GDDR6 · 288 GB/s · 165W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 204, "category": "Card đồ họa", "name": "Card đồ họa AMD Radeon RX 9060 XT 16GB", "price": 10690000, "stock": 13, "spec": "16GB GDDR6 · 320 GB/s · 160W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 205, "category": "Card đồ họa", "name": "Card đồ họa AMD Radeon RX 7900 XTX 24GB", "price": 21490000, "stock": 7, "spec": "24GB GDDR6 · 960 GB/s · 355W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 206, "category": "Card đồ họa", "name": "Card đồ họa NVIDIA GeForce RTX 5070 Ti 16GB", "price": 22990000, "stock": 8, "spec": "16GB GDDR7 · 896 GB/s · 300W", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 207, "category": "Mainboard", "name": "Mainboard MSI PRO B850M-A WIFI", "price": 4490000, "stock": 14, "spec": "Socket AM5 · DDR5 · mATX · B850", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 208, "category": "RAM", "name": "RAM Kingston FURY Beast DDR4 32GB (2x16GB)", "price": 1990000, "stock": 21, "spec": "DDR4-3200 · 32GB · bộ 2 thanh", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 209, "category": "RAM", "name": "RAM Kingston FURY Beast DDR5 64GB (2x32GB)", "price": 5490000, "stock": 10, "spec": "DDR5-6000 CL36 · 64GB · bộ 2 thanh", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 210, "category": "Ổ cứng", "name": "SSD Samsung 990 EVO Plus 2TB", "price": 3490000, "stock": 16, "spec": "M.2 NVMe · PCIe 4.0 x4 / 5.0 x2 · 2TB", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 211, "category": "Nguồn - Case - Tản", "name": "Nguồn Corsair RM850e 850W", "price": 2990000, "stock": 12, "spec": "850W · ATX · cáp tháo rời", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 212, "category": "Nguồn - Case - Tản", "name": "Vỏ case Montech AIR 903 BASE", "price": 1590000, "stock": 13, "spec": "Mid tower · hỗ trợ ATX, mATX và Mini-ITX", "description": "Dữ liệu demo. Giá và tồn kho giả lập."},
+  {"id": 213, "category": "Nguồn - Case - Tản", "name": "Tản nhiệt khí ARCTIC Freezer 36", "price": 990000, "stock": 15, "spec": "Tản tháp · cao 159 mm · AM4 / AM5 / LGA1700", "description": "Dữ liệu demo. Giá và tồn kho giả lập."}
+]

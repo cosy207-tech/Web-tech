@@ -1,0 +1,17 @@
+HUONG DAN BAT CHATBOT AI TECHSHOP
+
+1. Mo file .env trong thu muc TechShop_PC.
+2. Them 2 dong sau vao cuoi file:
+   GEMINI_API_KEY=API_KEY_CUA_BAN
+   GEMINI_MODEL=gemini-2.0-flash
+3. Lay API key tai Google AI Studio: https://aistudio.google.com/apikey
+4. Luu file .env.
+5. Tat server TechShop dang chay (Ctrl+C), sau do chay lai.
+6. Mo trang TechShop, bam nut "Tu van AI" o goc duoi phai.
+
+LUU Y:
+- API key chi nam trong .env va chi duoc backend doc; khong dua key vao HTML/JavaScript.
+- Neu chua cau hinh key, chatbot se thong bao chua duoc cau hinh.
+- Chatbot hoi ro nhu cau truoc, sau do moi goi y san pham; khong tu dong liet ke danh sach san pham.
+- Ten, gia, ton kho va thong so duoc lay tu SQLite TechShop hien tai.
+- Cac chuc nang khac cua website duoc giu nguyen.

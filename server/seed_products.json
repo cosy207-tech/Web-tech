@@ -1,0 +1,518 @@
+[
+  {
+    "id": 101,
+    "name": "PC Gaming Ryzen 5 7600 / RTX 4060",
+    "category": "PC",
+    "color": "#2b2f3a",
+    "spec": "Ryzen 5 7600 · RAM 16GB DDR5 · SSD 500GB · RTX 4060 8GB",
+    "description": "Bộ PC chơi game Full HD mượt, được lắp ráp và test kỹ trước khi giao.",
+    "price": 21990000,
+    "old_price": 23990000,
+    "stock": 10,
+    "variants": [
+      [
+        "16GB / SSD 500GB",
+        0
+      ],
+      [
+        "32GB / SSD 1TB",
+        2900000
+      ]
+    ]
+  },
+  {
+    "id": 102,
+    "name": "PC Gaming Ryzen 7 7800X3D / RTX 4070 SUPER",
+    "category": "PC",
+    "color": "#1d2230",
+    "spec": "Ryzen 7 7800X3D · RAM 32GB DDR5 · SSD 1TB · RTX 4070 SUPER 12GB",
+    "description": "Cấu hình cao cấp cho game 2K/4K và livestream, tản nhiệt nước 240mm.",
+    "price": 48990000,
+    "old_price": 52990000,
+    "stock": 6,
+    "variants": []
+  },
+  {
+    "id": 103,
+    "name": "PC Văn phòng Core i5-13400 / 16GB / SSD 512GB",
+    "category": "PC",
+    "color": "#4a5568",
+    "spec": "Core i5-13400 · RAM 16GB · SSD 512GB NVMe",
+    "description": "Máy bộ làm việc ổn định, chạy êm và tiết kiệm điện.",
+    "price": 11490000,
+    "old_price": 0,
+    "stock": 15,
+    "variants": [
+      [
+        "16GB / SSD 512GB",
+        0
+      ],
+      [
+        "32GB / SSD 1TB",
+        2400000
+      ]
+    ]
+  },
+  {
+    "id": 104,
+    "name": "PC Đồ họa Core i7-14700 / RTX 4060 Ti / 32GB",
+    "category": "PC",
+    "color": "#323a4d",
+    "spec": "Core i7-14700 · RAM 32GB · SSD 1TB · RTX 4060 Ti 8GB",
+    "description": "Dành cho dựng phim, thiết kế 3D và render.",
+    "price": 36990000,
+    "old_price": 39990000,
+    "stock": 7,
+    "variants": []
+  },
+  {
+    "id": 105,
+    "name": "CPU AMD Ryzen 5 7600",
+    "category": "CPU",
+    "color": "#7a1f1f",
+    "spec": "6 nhân 12 luồng · socket AM5 · 3.8GHz",
+    "description": "Hiệu năng gaming tốt, kèm sẵn tản nhiệt.",
+    "price": 5290000,
+    "old_price": 5990000,
+    "stock": 25,
+    "variants": []
+  },
+  {
+    "id": 106,
+    "name": "CPU AMD Ryzen 7 7800X3D",
+    "category": "CPU",
+    "color": "#7a1f1f",
+    "spec": "8 nhân 16 luồng · 3D V-Cache · socket AM5",
+    "description": "CPU chơi game hàng đầu nhờ bộ nhớ đệm 3D V-Cache.",
+    "price": 11990000,
+    "old_price": 0,
+    "stock": 12,
+    "variants": []
+  },
+  {
+    "id": 107,
+    "name": "CPU Intel Core i5-13400F",
+    "category": "CPU",
+    "color": "#1f4a7a",
+    "spec": "10 nhân 16 luồng · socket LGA1700 · không có đồ họa tích hợp",
+    "description": "Lựa chọn tầm trung giá tốt cho PC gaming.",
+    "price": 4390000,
+    "old_price": 0,
+    "stock": 30,
+    "variants": []
+  },
+  {
+    "id": 108,
+    "name": "CPU Intel Core i7-14700K",
+    "category": "CPU",
+    "color": "#1f4a7a",
+    "spec": "20 nhân 28 luồng · socket LGA1700 · mở khóa xung nhịp",
+    "description": "Sức mạnh đa nhân cho game và sáng tạo nội dung.",
+    "price": 10490000,
+    "old_price": 11490000,
+    "stock": 14,
+    "variants": []
+  },
+  {
+    "id": 109,
+    "name": "Card đồ họa NVIDIA GeForce RTX 4060 8GB",
+    "category": "Card đồ họa",
+    "color": "#3c7a1f",
+    "spec": "8GB GDDR6 · DLSS 3 · 2 quạt",
+    "description": "Chơi mượt game Full HD, hỗ trợ DLSS 3.",
+    "price": 8490000,
+    "old_price": 9190000,
+    "stock": 18,
+    "variants": []
+  },
+  {
+    "id": 110,
+    "name": "Card đồ họa NVIDIA GeForce RTX 4070 SUPER 12GB",
+    "category": "Card đồ họa",
+    "color": "#3c7a1f",
+    "spec": "12GB GDDR6X · DLSS 3 · 3 quạt",
+    "description": "Hiệu năng mạnh cho game 2K và dựng đồ họa.",
+    "price": 16990000,
+    "old_price": 0,
+    "stock": 9,
+    "variants": []
+  },
+  {
+    "id": 111,
+    "name": "Card đồ họa AMD Radeon RX 7800 XT 16GB",
+    "category": "Card đồ họa",
+    "color": "#a12b2b",
+    "spec": "16GB GDDR6 · RDNA 3 · 3 quạt",
+    "description": "VRAM lớn, mạnh ở game 2K.",
+    "price": 13990000,
+    "old_price": 14990000,
+    "stock": 8,
+    "variants": []
+  },
+  {
+    "id": 112,
+    "name": "Mainboard ASUS PRIME B650M-A",
+    "category": "Mainboard",
+    "color": "#2b3a52",
+    "spec": "Socket AM5 · DDR5 · mATX · M.2 NVMe",
+    "description": "Bo mạch chủ phổ thông cho Ryzen 7000.",
+    "price": 3790000,
+    "old_price": 0,
+    "stock": 20,
+    "variants": []
+  },
+  {
+    "id": 113,
+    "name": "Mainboard MSI PRO B760M-P",
+    "category": "Mainboard",
+    "color": "#2b3a52",
+    "spec": "Socket LGA1700 · DDR4 · mATX",
+    "description": "Bo mạch chủ giá tốt cho Intel đời 12/13/14.",
+    "price": 2890000,
+    "old_price": 3190000,
+    "stock": 22,
+    "variants": []
+  },
+  {
+    "id": 114,
+    "name": "RAM Kingston Fury Beast DDR5 5600MHz",
+    "category": "RAM",
+    "color": "#5a3d8a",
+    "spec": "DDR5 · 5600MHz · tản nhiệt nhôm",
+    "description": "Bộ nhớ DDR5 ổn định, dễ ép xung.",
+    "price": 1590000,
+    "old_price": 0,
+    "stock": 40,
+    "variants": [
+      [
+        "16GB (1x16GB)",
+        0
+      ],
+      [
+        "32GB (2x16GB)",
+        1650000
+      ]
+    ]
+  },
+  {
+    "id": 115,
+    "name": "RAM Corsair Vengeance DDR5 6000MHz 32GB (2x16GB)",
+    "category": "RAM",
+    "color": "#5a3d8a",
+    "spec": "DDR5 · 6000MHz · hỗ trợ EXPO",
+    "description": "Kit 32GB tốc độ cao cho Ryzen 7000.",
+    "price": 3290000,
+    "old_price": 3590000,
+    "stock": 16,
+    "variants": []
+  },
+  {
+    "id": 116,
+    "name": "SSD Samsung 980 PRO NVMe",
+    "category": "Ổ cứng",
+    "color": "#1f1f1f",
+    "spec": "NVMe PCIe 4.0 · đọc đến 7.000MB/s",
+    "description": "SSD tốc độ cao cho game và công việc nặng.",
+    "price": 2890000,
+    "old_price": 0,
+    "stock": 24,
+    "variants": [
+      [
+        "1TB",
+        0
+      ],
+      [
+        "2TB",
+        2400000
+      ]
+    ]
+  },
+  {
+    "id": 117,
+    "name": "SSD WD Blue SN580 500GB",
+    "category": "Ổ cứng",
+    "color": "#1f4a7a",
+    "spec": "NVMe PCIe 4.0 · 500GB",
+    "description": "SSD NVMe giá tốt cho máy văn phòng.",
+    "price": 1090000,
+    "old_price": 1290000,
+    "stock": 35,
+    "variants": []
+  },
+  {
+    "id": 118,
+    "name": "Màn hình Gaming 27 inch 2K 165Hz IPS",
+    "category": "Màn hình",
+    "color": "#222",
+    "spec": "27 inch · 2560x1440 · 165Hz · IPS 1ms",
+    "description": "Màn hình chơi game mượt, màu đẹp.",
+    "price": 5990000,
+    "old_price": 6990000,
+    "stock": 12,
+    "variants": []
+  },
+  {
+    "id": 119,
+    "name": "Màn hình văn phòng 24 inch Full HD 75Hz",
+    "category": "Màn hình",
+    "color": "#333",
+    "spec": "24 inch · 1920x1080 · 75Hz · viền mỏng",
+    "description": "Màn hình làm việc bảo vệ mắt, giá hợp lý.",
+    "price": 2190000,
+    "old_price": 0,
+    "stock": 30,
+    "variants": []
+  },
+  {
+    "id": 120,
+    "name": "Bàn phím cơ không dây Red switch",
+    "category": "Gaming Gear",
+    "color": "#444",
+    "spec": "Full-size · Bluetooth/2.4G · LED RGB",
+    "description": "Bàn phím cơ gõ êm, kết nối đa thiết bị.",
+    "price": 1890000,
+    "old_price": 2190000,
+    "stock": 20,
+    "variants": []
+  },
+  {
+    "id": 121,
+    "name": "Chuột gaming Logitech G102",
+    "category": "Gaming Gear",
+    "color": "#555",
+    "spec": "8.000 DPI · LED RGB · 6 nút",
+    "description": "Chuột gaming phổ thông bền, chính xác.",
+    "price": 390000,
+    "old_price": 0,
+    "stock": 15,
+    "variants": []
+  },
+  {
+    "id": 122,
+    "name": "Tai nghe gaming HyperX Cloud Stinger",
+    "category": "Gaming Gear",
+    "color": "#a11",
+    "spec": "Có mic · driver 50mm · jack 3.5mm",
+    "description": "Tai nghe gaming nhẹ, âm thanh rõ, mic gập.",
+    "price": 990000,
+    "old_price": 1190000,
+    "stock": 12,
+    "variants": []
+  },
+  {
+    "id": 123,
+    "name": "Nguồn Corsair CX650 650W 80 Plus Bronze",
+    "category": "Nguồn - Case - Tản",
+    "color": "#2a2a2a",
+    "spec": "650W · 80 Plus Bronze · quạt 120mm",
+    "description": "Nguồn ổn định cho PC tầm trung.",
+    "price": 1490000,
+    "old_price": 0,
+    "stock": 20,
+    "variants": []
+  },
+  {
+    "id": 124,
+    "name": "Vỏ case Xigmatek Gaming X kính cường lực",
+    "category": "Nguồn - Case - Tản",
+    "color": "#1a1a2e",
+    "spec": "ATX · kính cường lực · 3 quạt LED",
+    "description": "Vỏ case thoáng khí, nhiều khoang lắp.",
+    "price": 1190000,
+    "old_price": 1390000,
+    "stock": 18,
+    "variants": []
+  },
+  {
+    "id": 125,
+    "name": "Tản nhiệt khí Deepcool AK400",
+    "category": "Nguồn - Case - Tản",
+    "color": "#333b45",
+    "spec": "Tản khí 1 tháp · quạt 120mm · AM5/LGA1700",
+    "description": "Tản nhiệt hiệu quả cho CPU tầm trung.",
+    "price": 790000,
+    "old_price": 0,
+    "stock": 28,
+    "variants": []
+  },
+  {
+    "id": 126,
+    "name": "CPU AMD Ryzen 5 5600 Box",
+    "category": "CPU",
+    "color": "#7a1f1f",
+    "spec": "6 nhân 12 luồng · Socket AM4 · 3.5–4.4GHz · 65W",
+    "description": "CPU phổ thông cho PC gaming Full HD và máy tính đa dụng.",
+    "price": 2890000,
+    "old_price": 3190000,
+    "stock": 24,
+    "variants": []
+  },
+  {
+    "id": 127,
+    "name": "Mainboard MSI B550M PRO-VDH WIFI",
+    "category": "Mainboard",
+    "color": "#2b3a52",
+    "spec": "Socket AM4 · DDR4 · mATX · Wi-Fi · 2 khe M.2",
+    "description": "Bo mạch chủ nền tảng AM4, phù hợp Ryzen 3000/5000 theo danh sách hỗ trợ BIOS.",
+    "price": 2790000,
+    "old_price": 0,
+    "stock": 14,
+    "variants": []
+  },
+  {
+    "id": 128,
+    "name": "RAM Kingston Fury Beast DDR4 16GB (2x8GB)",
+    "category": "RAM",
+    "color": "#5a3d8a",
+    "spec": "16GB · DDR4 · 3200MHz · Dual Channel",
+    "description": "Bộ RAM DDR4 16GB cho cấu hình AM4 và Intel DDR4.",
+    "price": 1190000,
+    "old_price": 1390000,
+    "stock": 30,
+    "variants": []
+  },
+  {
+    "id": 129,
+    "name": "Card đồ họa ASUS Dual GeForce RTX 4060 Ti 8GB",
+    "category": "Card đồ họa",
+    "color": "#3c7a1f",
+    "spec": "8GB GDDR6 · PCIe 4.0 · 2 quạt · 160W",
+    "description": "Card đồ họa cho gaming Full HD và 2K ở thiết lập phù hợp.",
+    "price": 10990000,
+    "old_price": 11990000,
+    "stock": 8,
+    "variants": []
+  },
+  {
+    "id": 130,
+    "name": "Nguồn DeepCool PK750D 750W 80 Plus Bronze",
+    "category": "Nguồn - Case - Tản",
+    "color": "#2a2a2a",
+    "spec": "750W · 80 Plus Bronze · ATX",
+    "description": "Nguồn 750W dành cho cấu hình gaming tầm trung và cao.",
+    "price": 1690000,
+    "old_price": 0,
+    "stock": 16,
+    "variants": []
+  },
+  {
+    "id": 131,
+    "name": "Vỏ case Montech Air 100 ARGB mATX",
+    "category": "Nguồn - Case - Tản",
+    "color": "#1a1a2e",
+    "spec": "mATX / Mini-ITX · Mesh mặt trước · 4 quạt ARGB",
+    "description": "Case nhỏ gọn, ưu tiên luồng gió và khả năng đi dây.",
+    "price": 1390000,
+    "old_price": 1590000,
+    "stock": 10,
+    "variants": []
+  },
+  {
+    "id": 132,
+    "name": "Tản nhiệt khí Thermalright Peerless Assassin 120 SE",
+    "category": "Nguồn - Case - Tản",
+    "color": "#333b45",
+    "spec": "2 tháp · 2 quạt 120mm · hỗ trợ AM4/AM5/LGA1700",
+    "description": "Tản khí hai tháp cho CPU hiệu năng cao.",
+    "price": 1190000,
+    "old_price": 0,
+    "stock": 9,
+    "variants": []
+  },
+  {
+    "id": 133,
+    "name": "SSD Kingston NV2 1TB M.2 NVMe PCIe 4.0",
+    "category": "Ổ cứng",
+    "color": "#1f1f1f",
+    "spec": "1TB · M.2 2280 · PCIe 4.0 x4 · NVMe",
+    "description": "SSD dung lượng lớn cho hệ điều hành, ứng dụng và thư viện game.",
+    "price": 1790000,
+    "old_price": 1990000,
+    "stock": 22,
+    "variants": []
+  },
+  {
+    "id": 134,
+    "name": "PC Gaming Ryzen 5 5600 / RTX 4060 / RAM 16GB",
+    "category": "PC",
+    "color": "#2b2f3a",
+    "spec": "Ryzen 5 5600 · B550M · RAM 16GB DDR4 · SSD 1TB · RTX 4060",
+    "description": "Cấu hình gaming Full HD cân bằng, có thể nâng cấp RAM và lưu trữ.",
+    "price": 18990000,
+    "old_price": 19990000,
+    "stock": 5,
+    "variants": []
+  },
+  {
+    "id": 135,
+    "name": "PC Gaming Core i5-14400F / RTX 4060 Ti",
+    "category": "PC",
+    "color": "#1d2230",
+    "spec": "Core i5-14400F · B760M DDR4 · RAM 32GB · SSD 1TB · RTX 4060 Ti",
+    "description": "PC gaming đa dụng, phù hợp chơi game và livestream cơ bản.",
+    "price": 28990000,
+    "old_price": 30990000,
+    "stock": 4,
+    "variants": []
+  },
+  {
+    "id": 136,
+    "name": "PC Workstation Ryzen 9 7900 / RTX 4070 SUPER",
+    "category": "PC",
+    "color": "#323a4d",
+    "spec": "Ryzen 9 7900 · B650 · RAM 64GB DDR5 · SSD 2TB · RTX 4070 SUPER",
+    "description": "Cấu hình hướng đến dựng phim, thiết kế 3D và xử lý đa nhiệm.",
+    "price": 62990000,
+    "old_price": 65990000,
+    "stock": 3,
+    "variants": []
+  },
+  {
+    "id": 137,
+    "name": "Màn hình AOC 24G4 23.8 inch IPS 180Hz",
+    "category": "Màn hình",
+    "color": "#222",
+    "spec": "23.8 inch · Full HD · IPS · 180Hz · Adaptive Sync",
+    "description": "Màn hình gaming tần số quét cao cho eSports và sử dụng hằng ngày.",
+    "price": 2990000,
+    "old_price": 3290000,
+    "stock": 11,
+    "variants": []
+  },
+  {
+    "id": 138,
+    "name": "Bàn phím cơ Akko 5075B Plus",
+    "category": "Gaming Gear",
+    "color": "#444",
+    "spec": "75% layout · Hot-swap · Kết nối USB/Bluetooth/2.4GHz",
+    "description": "Bàn phím cơ gọn gàng, phù hợp góc máy tính và gaming.",
+    "price": 1790000,
+    "old_price": 1990000,
+    "stock": 12,
+    "variants": []
+  },
+  {
+    "id": 139,
+    "name": "Chuột gaming Logitech G502 HERO",
+    "category": "Gaming Gear",
+    "color": "#555",
+    "spec": "25.600 DPI · 11 nút lập trình · Có dây",
+    "description": "Chuột gaming nhiều nút tùy chỉnh cho game và công việc.",
+    "price": 990000,
+    "old_price": 1190000,
+    "stock": 15,
+    "variants": []
+  },
+  {
+    "id": 140,
+    "name": "Ổ cứng HDD Seagate Barracuda 2TB 3.5 inch",
+    "category": "Ổ cứng",
+    "color": "#1f4a7a",
+    "spec": "2TB · SATA 6Gb/s · 7200RPM · 3.5 inch",
+    "description": "Ổ cứng dung lượng lớn dùng lưu trữ dữ liệu và thư viện media.",
+    "price": 1690000,
+    "old_price": 0,
+    "stock": 18,
+    "variants": []
+  }
+]

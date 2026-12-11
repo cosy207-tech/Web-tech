@@ -1,0 +1,18 @@
+# Chép vào /etc/systemd/system/ (cách chạy không dùng Docker)
+[Unit]
+Description=TechShop
+After=network.target
+
+[Service]
+User=techshop
+WorkingDirectory=/opt/techshop
+ExecStart=/opt/techshop/.venv/bin/python run.py
+Restart=always
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/techshop/data -/opt/techshop/backups
+
+[Install]
+WantedBy=multi-user.target

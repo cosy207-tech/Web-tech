@@ -1,0 +1,35 @@
+/* Widget AI tư vấn - độc lập với giao diện và chức năng cửa hàng */
+#ts-ai-launch{position:fixed;right:22px;bottom:22px;z-index:1200;border:0;border-radius:999px;padding:14px 19px;background:linear-gradient(135deg,#197cf3,#1256d7);color:#fff;font-weight:800;box-shadow:0 8px 28px #0b2b5540;cursor:pointer}
+#ts-ai-panel{position:fixed;right:22px;bottom:84px;z-index:1201;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 115px));display:none;flex-direction:column;background:#fff;border:1px solid #dce6f2;border-radius:18px;box-shadow:0 18px 55px #071a3440;overflow:hidden;font-family:Roboto,Arial,sans-serif}
+#ts-ai-panel.open{display:flex}#ts-ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(110deg,#071a34,#102d54);color:white}#ts-ai-head strong{font-size:15px}#ts-ai-head small{display:block;color:#c5d8ef;margin-top:3px}#ts-ai-close{border:0;background:#ffffff20;color:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+#ts-ai-messages{flex:1;overflow:auto;padding:14px;background:#f5f8fc;display:flex;flex-direction:column;gap:10px} .ts-ai-msg{max-width:90%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:#172b45;background:#fff;border:1px solid #e2eaf4;align-self:flex-start}.ts-ai-msg.user{align-self:flex-end;background:#e8f2ff;border-color:#c9defa}.ts-ai-msg.wait{color:#64748b;font-style:italic}
+#ts-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid #e4ebf4;background:#fff}#ts-ai-input{min-width:0;flex:1;border:1px solid #d5e0ed;border-radius:11px;padding:11px;font:inherit;font-size:13px;outline:none}#ts-ai-input:focus{border-color:#197cf3}#ts-ai-send{border:0;border-radius:11px;padding:0 15px;background:#176fe5;color:#fff;font-weight:700;cursor:pointer}#ts-ai-send:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){#ts-ai-launch{right:14px;bottom:14px}#ts-ai-panel{right:10px;bottom:75px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 95px))}}
+
+.ts-ai-actions{display:flex;align-items:center;gap:6px;margin-left:8px}
+.ts-ai-quick-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ts-ai-quick-actions button{border:1px solid #b7d0ef;border-radius:8px;background:#fff;color:#174473;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}
+.ts-ai-quick-actions button:hover{background:#e7f2ff}
+.ts-ai-msg{flex:none}
+.ts-ai-reset{border:1px solid #59718e;white-space:nowrap;background:transparent;color:#fff;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:12px}
+.ts-ai-results{flex:none;min-width:0;color:#172b45;font-size:13px;line-height:1.45}
+.ts-ai-results h3{font-size:14px;margin:0 0 8px}
+.ts-ai-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:9px;margin-bottom:7px;border:1px solid #dce6f2;border-radius:11px;background:#fff}
+.ts-ai-picture{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:7px;background:#edf3fa;color:#4b607b;font-size:10px;text-align:center}
+.ts-ai-picture>*{grid-area:1/1}
+.ts-ai-picture img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;visibility:hidden}
+.ts-ai-picture img.loaded{visibility:visible}
+.ts-ai-card-info{display:grid;gap:3px;justify-items:start;overflow-wrap:anywhere}
+.ts-ai-role,.ts-ai-spec,.ts-ai-stock{color:#455b73}
+.ts-ai-price{color:#1256bf}
+.ts-ai-detail{display:inline-block;margin-top:3px;color:#1256bf;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.ts-ai-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;margin:9px 0;padding:10px;border-radius:10px;background:#e8f2ff}
+.ts-ai-summary dd{margin:0;text-align:right;font-weight:700}
+.ts-ai-warnings{margin:8px 0;padding:8px 8px 8px 26px;background:#fff3de;color:#6e450b;border-radius:9px}
+.ts-ai-table-scroll{overflow-x:auto;border:1px solid #dce6f2;border-radius:10px;background:#fff}
+.ts-ai-table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}
+.ts-ai-table th,.ts-ai-table td{padding:6px 8px;vertical-align:top;border:1px solid #e4ebf4;min-width:101px;max-width:146px;overflow-wrap:anywhere}
+.ts-ai-table th:first-child{position:sticky;left:0;min-width:84px;background:#f1f6fc}
+.ts-ai-table .ts-ai-picture{width:52px;margin-bottom:5px}
+.ts-ai-table th strong{display:block}
+@media(max-width:360px){#ts-ai-messages{padding:9px}.ts-ai-card{grid-template-columns:48px minmax(0,1fr);gap:7px}#ts-ai-head{padding-inline:10px}}
